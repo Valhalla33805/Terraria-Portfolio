@@ -161,13 +161,39 @@
 
 #mute-btn:hover { background: #d4af37; color: #2d2319; }
 @keyframes magicalSwirl {
-    0% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 0px #d4af37); }
-    50% { transform: scale(0) rotate(720deg); opacity: 0.2; filter: drop-shadow(0 0 20px #d4af37); }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 0px #d4af37); }
+    0% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 1; 
+        filter: drop-shadow(0 0 5px #d4af37); 
+    }
+    50% { 
+        transform: scale(0) rotate(720deg); 
+        opacity: 0.1; 
+        /* Maximum arcane glow at the center of the vortex */
+        filter: drop-shadow(0 0 30px #ffffff) drop-shadow(0 0 60px #d4af37); 
+    }
+    100% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 1; 
+        filter: drop-shadow(0 0 5px #d4af37); 
+    }
 }
 
 .swirling {
     animation: magicalSwirl 0.6s ease-in-out;
+}
+
+/* Base style for the wizard image so it always has a subtle mystic aura */
+#wizard-img {
+    width: 100%; 
+    image-rendering: pixelated; 
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+    transition: filter 0.3s ease;
+}
+
+#wizard-img:hover {
+    filter: drop-shadow(0 0 12px #d4af37);
 }
     </style>
 </head>
@@ -238,7 +264,7 @@
                 { title: "TCM Queuing System", desc: "Cloud-based queue management for institutions", url: "https://valhalla33805.github.io/FinanceTest/" },
                 { title: "3D Local Visual Map", desc: "Hardware-accelerated spatial rendering", url: "https://valhalla33805.github.io/PugalingFL/" },
                 { title: "SmashHub: Arena Manager", desc: "Badminton court queueing and analytics hub", url: "https://valhalla33805.github.io/Queueing/" },
-                { title: "Ethelora", desc: "Healthy Cafe", url: "https://valhalla33805.github.io/Ethelora-Web/" }
+                 { title: "Ethelora", desc: "Healthy Cafe", url: "https://valhalla33805.github.io/Ethelora-Web/" }
             ].map(q => `
                 <div style="background:rgba(0,0,0,0.2); padding:15px; margin-bottom:15px; border-left:4px solid #d4af37;">
                     <h3 style="margin:0; color:#d4af37;">${q.title}</h3>
@@ -421,9 +447,16 @@ function changeWizard() {
 
     // Exactly halfway through the animation (0.3s), swap the image source
     setTimeout(() => {
-        wizardState = (wizardState + 1) % 2;
-        img.src = wizardState === 0 ? 'pics/mc.png' : 'pics/Me.png';
-    }, 300);
+    wizardState = (wizardState + 1) % 3; // Cycles through 0, 1, and 2
+    
+    if (wizardState === 0) {
+        img.src = 'pics/mc.png';
+    } else if (wizardState === 1) {
+        img.src = 'pics/fullbody.png';
+    } else {
+        img.src = 'pics/MeWizard.png';
+    }
+}, 300);
 
     // Remove the class after the animation ends (0.6s total) so it can be clicked again
     setTimeout(() => {
