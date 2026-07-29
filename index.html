@@ -6,63 +6,102 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel&display=swap');
 
+        /* --- SMOOTH THEME TRANSITION --- */
+        body, 
+        .journal, 
+        .enter-btn, 
+        .submit-btn, 
+        .nav-bar button, 
+        #mute-btn, 
+        #theme-btn {
+            transition: background 1s ease-in-out, 
+                        color 1s ease-in-out, 
+                        border-color 1s ease-in-out, 
+                        box-shadow 1s ease-in-out !important;
+        }
+
         body {
             margin: 0; height: 100vh;
-            /* Keep the original background for the journal layer */
             background: url('forestbg.jfif') no-repeat center center fixed;
             background-size: cover;
             font-family: 'Cinzel', serif;
             display: flex; justify-content: center; align-items: center;
-            overflow: hidden; /* Prevent scrollbars on landing */
+            overflow: hidden;
+            transition: background 1.2s ease-in-out;
         }
 
-        /* --- NEW LANDING SCREEN STYLES --- */
+        /* Night Mode Overrides */
+        body.night-mode {
+            background: url('pics/nightbg.png') no-repeat center center fixed !important;
+            background-size: cover !important;
+        }
+
+        body.night-mode .journal {
+            background: rgba(15, 20, 30, 0.95);
+            border: 8px ridge #2b4c7e;
+            color: #c5d8ff;
+        }
+
+        body.night-mode .nav-bar {
+            border-bottom: 2px solid #5790ff;
+        }
+
+        body.night-mode .nav-bar button, 
+        body.night-mode h2, 
+        body.night-mode h3, 
+        body.night-mode footer {
+            color: #5790ff !important;
+            text-shadow: 0 0 8px rgba(87, 144, 255, 0.6);
+        }
+
+        body.night-mode .submit-btn,
+        body.night-mode .enter-btn {
+            background: rgba(20, 35, 60, 0.9);
+            border: 2px solid #5790ff;
+            color: #5790ff;
+            box-shadow: 0 0 15px rgba(87, 144, 255, 0.4);
+        }
+
+        body.night-mode .submit-btn:hover,
+        body.night-mode .enter-btn:hover {
+            background: #5790ff;
+            color: #0f141e;
+            box-shadow: 0 0 30px rgba(87, 144, 255, 0.9);
+        }
+
+        /* --- LANDING SCREEN STYLES --- */
         #landing-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            /* Reference your new image here */
             background: url('pics/cave.jfif') no-repeat center center;
             background-size: cover;
-            display: flex; flex-direction: column;
-            justify-content: flex-end; /* Align button to bottom */
-            align-items: center;
-            padding-bottom: 100px; /* Spacing from bottom */
-            z-index: 2000; /* On top of everything */
+            display: flex; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;    
+            z-index: 2000;
             transition: opacity 1.5s ease-in-out, visibility 1.5s;
         }
 
-       #landing-screen {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: url('pics/cave.jfif') no-repeat center center;
-    background-size: cover;
-    display: flex; 
-    flex-direction: column;
-    justify-content: center; /* Centers vertically */
-    align-items: center;      /* Centers horizontally */
-    z-index: 2000;
-    transition: opacity 1.5s ease-in-out, visibility 1.5s;
-}
+        .enter-btn {
+            background: rgba(30, 25, 20, 0.9);
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            padding: 20px 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            text-shadow: 0 0 5px #d4af37;
+        }
 
-.enter-btn {
-    background: rgba(30, 25, 20, 0.9);
-    border: 2px solid #d4af37;
-    color: #d4af37;
-    font-family: 'Cinzel', serif;
-    font-size: 2rem;
-    padding: 20px 50px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    transition: all 0.4s ease;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-    text-shadow: 0 0 5px #d4af37;
-}
-
-.enter-btn:hover {
-    background: #d4af37;
-    color: #2d2319;
-    transform: scale(1.1); /* Slightly enlarges on hover */
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
-}
+        .enter-btn:hover {
+            background: #d4af37;
+            color: #2d2319;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+        }
 
         .hide-landing {
             opacity: 0 !important;
@@ -70,7 +109,7 @@
             pointer-events: none;
         }
 
-        /* --- ORIGINAL JOURNAL STYLES --- */
+        /* --- JOURNAL STYLES --- */
         .journal {
             width: 850px; height: 550px;
             background: rgba(30, 25, 20, 0.9);
@@ -80,7 +119,7 @@
             grid-template-columns: 250px 1fr;
             gap: 30px;
             color: #e0d8c3;
-            z-index: 1; /* Behind landing */
+            z-index: 1;
         }
 
         .nav-bar { grid-column: span 2; border-bottom: 2px solid #d4af37; padding-bottom: 10px; margin-bottom: 20px; }
@@ -91,7 +130,6 @@
             display: flex; align-items: center; justify-content: center;
             animation: float 3s ease-in-out infinite; 
         }
-        .wizard-container img { width: 100%; image-rendering: pixelated; }
 
         @keyframes float {
             0% { transform: translateY(0px); }
@@ -111,103 +149,116 @@
         input, textarea { width: 90%; background: rgba(0,0,0,0.3); border: 1px solid #d4af37; color: #e0d8c3; padding: 10px; margin: 5px 0 15px 0; font-family: 'Cinzel'; }
         button.submit-btn { background: #d4af37; border: none; padding: 10px 20px; cursor: pointer; font-family: 'Cinzel'; font-weight: bold; color: #2d2319; }
         
-        .mana-bar { width: 100%; height: 8px; background: #333; margin: 5px 0 15px 0; border: 1px solid #555; }
-        .mana-fill { height: 100%; background: #d4af37; }
-
         @keyframes flyAway {
             0% { transform: translate(0, 0) scale(1); opacity: 1; }
             100% { transform: translate(400px, -200px) scale(0.5); opacity: 0; }
         }
 
-        /* Music Player */
+        /* Music Player & Control Buttons */
         .music-player {
             position: fixed; bottom: 20px; right: 20px;
             background: rgba(30, 25, 20, 0.9);
             border: 2px solid #d4af37;
             padding: 5px 10px; border-radius: 5px; z-index: 500;
         }
+
+        #mute-btn {
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(30, 25, 20, 0.8);
+            border: 2px solid #d4af37; color: #d4af37;
+            padding: 10px; cursor: pointer; font-size: 1.2rem;
+            z-index: 3000; border-radius: 5px;
+        }
+        #mute-btn:hover { background: #d4af37; color: #2d2319; }
+
+        #theme-btn {
+            position: fixed; top: 20px; right: 75px;
+            background: rgba(30, 25, 20, 0.8);
+            border: 2px solid #d4af37; color: #d4af37;
+            padding: 10px; cursor: pointer; font-size: 1.2rem;
+            z-index: 3000; border-radius: 5px;
+        }
+        #theme-btn:hover { background: #d4af37; color: #2d2319; }
+
         /* Falling Leaves Animation */
-/* Falling Leaves Animation */
-.leaf {
-    position: fixed; /* Fixed to the viewport */
-    top: -30px;      /* Start above the visible area */
-    width: 20px; 
-    height: 20px;
-    background-color: #d4af37;
-    opacity: 0.6;
-    border-radius: 0 50% 0 50%;
-    animation: fall linear infinite;
-    z-index: 3000;   /* Ensure leaves fall over the landing screen */
-}
+        .leaf {
+            position: fixed; top: -30px; width: 20px; height: 20px;
+            background-color: #d4af37; opacity: 0.6;
+            border-radius: 0 50% 0 50%;
+            animation: fall linear infinite;
+            z-index: 3000;
+            transition: opacity 0.5s ease;
+        }
 
-@keyframes fall {
-    0% { transform: translateY(0) rotate(0deg); }
-    100% { transform: translateY(105vh) rotate(360deg); } /* Fall to 105% of screen height */
-    }
-    #mute-btn {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: rgba(30, 25, 20, 0.8);
-        border: 2px solid #d4af37;
-        color: #d4af37;
-        padding: 10px;
-        cursor: pointer;
-        font-size: 1.2rem;
-        z-index: 3000;
-        border-radius: 5px;
-        transition: all 0.3s;
-    }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
 
-#mute-btn:hover { background: #d4af37; color: #2d2319; }
-@keyframes magicalSwirl {
-    0% { 
-        transform: scale(1) rotate(0deg); 
-        opacity: 1; 
-        filter: drop-shadow(0 0 5px #d4af37); 
-    }
-    50% { 
-        transform: scale(0) rotate(720deg); 
-        opacity: 0.1; 
-        /* Maximum arcane glow at the center of the vortex */
-        filter: drop-shadow(0 0 30px #ffffff) drop-shadow(0 0 60px #d4af37); 
-    }
-    100% { 
-        transform: scale(1) rotate(0deg); 
-        opacity: 1; 
-        filter: drop-shadow(0 0 5px #d4af37); 
-    }
-}
+        /* Firefly Animation for Night Mode */
+        .firefly {
+            position: fixed; width: 6px; height: 6px;
+            background-color: #5790ff; border-radius: 50%;
+            box-shadow: 0 0 10px #5790ff, 0 0 20px #ffffff;
+            pointer-events: none; z-index: 2999; opacity: 0;
+            animation: flyFirefly 4s infinite ease-in-out;
+            transition: opacity 0.5s ease;
+        }
 
-.swirling {
-    animation: magicalSwirl 0.6s ease-in-out;
-}
+        @keyframes flyFirefly {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translate(calc(var(--rand-x) * 100px), calc(var(--rand-y) * -100px)); opacity: 0; }
+        }
 
-/* Base style for the wizard image so it always has a subtle mystic aura */
-#wizard-img {
-    width: 100%; 
-    image-rendering: pixelated; 
-    cursor: pointer;
-    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
-    transition: filter 0.3s ease;
-}
+        /* Wizard Magical Swirl & Glow Effects */
+        @keyframes magicalSwirl {
+            0% { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 1; 
+                filter: drop-shadow(0 0 5px #d4af37); 
+            }
+            50% { 
+                transform: scale(0) rotate(720deg); 
+                opacity: 0.1; 
+                filter: drop-shadow(0 0 30px #ffffff) drop-shadow(0 0 60px #d4af37); 
+            }
+            100% { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 1; 
+                filter: drop-shadow(0 0 5px #d4af37); 
+            }
+        }
 
-#wizard-img:hover {
-    filter: drop-shadow(0 0 12px #d4af37);
-}
+        .swirling {
+            animation: magicalSwirl 0.6s ease-in-out;
+        }
+
+        #wizard-img {
+            width: 100%; 
+            image-rendering: pixelated; 
+            cursor: pointer;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+            transition: filter 0.3s ease;
+        }
+
+        #wizard-img:hover {
+            filter: drop-shadow(0 0 12px #d4af37);
+        }
     </style>
 </head>
 <body>
+
+<button id="theme-btn" onclick="toggleTheme()">🌙</button>
 <button id="mute-btn" onclick="toggleMute()">🔊</button>
+
 <div id="landing-screen">
-    <h1 style="color:#d4af37; font-size:4rem; text-shadow: 0 0 20px #000; margin-bottom: 20px;">
-        
-    </h1>
-<div></div>
+    <h1 style="color:#d4af37; font-size:4rem; text-shadow: 0 0 20px #000; margin-bottom: 20px;"></h1>
+    <div></div>
     <button class="enter-btn" onclick="enterForest()">Enter Forest</button>
 </div>
 
-<!-- --- 2. THE JOURNAL (Existing, hidden initially via z-index/opacity) --- -->
+<!-- --- THE JOURNAL --- -->
 <div class="journal">
     <nav class="nav-bar">
         <button onclick="showSection('aboutme')">ABOUT ME</button>
@@ -218,8 +269,8 @@
     </nav>
 
     <div class="wizard-container" onclick="changeWizard()">
-    <img id="wizard-img" src="pics/mc.png" alt="Wizard" style="width:100%; image-rendering:pixelated; cursor:pointer;">
-</div>
+        <img id="wizard-img" src="pics/mc.png" alt="Wizard">
+    </div>
 
     <div id="display-area">
         <!-- Content injected here by JS -->
@@ -244,8 +295,8 @@
         aboutme: `
         <h2>ABOUT ME</h2>
             <p class="text-base sm:text-lg text-gray-400 font-light leading-relaxed max-w-2xl font-sans">
-                    I am Aljomar O. Gonzales, the programmer behind the <strong class="text-white font-medium">ALGORITHM</strong> matrix. As an IT Specialist and Frontend Engineer, I architect high-performance web solutions focused on responsive UI/UX, scalable client-side logic, and seamless database integration. I specialize in building data-driven applications that bridge complex backend structures with fluid, hardware-accelerated user interfaces.
-                </p>
+                I am Aljomar O. Gonzales, the programmer behind the <strong class="text-white font-medium">ALGORITHM</strong> matrix. As an IT Specialist and Frontend Engineer, I architect high-performance web solutions focused on responsive UI/UX, scalable client-side logic, and seamless database integration. I specialize in building data-driven applications that bridge complex backend structures with fluid, hardware-accelerated user interfaces.
+            </p>
         `,
         profile: `
             <h2>ALJOMAR O. GONZALES</h2>
@@ -264,7 +315,7 @@
                 { title: "TCM Queuing System", desc: "Cloud-based queue management for institutions", url: "https://valhalla33805.github.io/FinanceTest/" },
                 { title: "3D Local Visual Map", desc: "Hardware-accelerated spatial rendering", url: "https://valhalla33805.github.io/PugalingFL/" },
                 { title: "SmashHub: Arena Manager", desc: "Badminton court queueing and analytics hub", url: "https://valhalla33805.github.io/Queueing/" },
-                 { title: "Ethelora", desc: "Healthy Cafe", url: "https://valhalla33805.github.io/Ethelora-Web/" }
+                { title: "Ethelora", desc: "Healthy Cafe", url: "https://valhalla33805.github.io/Ethelora-Web/" }
             ].map(q => `
                 <div style="background:rgba(0,0,0,0.2); padding:15px; margin-bottom:15px; border-left:4px solid #d4af37;">
                     <h3 style="margin:0; color:#d4af37;">${q.title}</h3>
@@ -290,80 +341,63 @@
             <div id="contact-content">
                 <h2>[ARCANE COMMUNIQUÉ]</h2>
                 <form id="ravenForm" action="https://formspree.io/f/xbdvrzew" method="POST" onsubmit="sendRaven(event)">
-    <label>Seeker Identity (Name):</label>
-    <input type="text" name="name" required>
-    <label>Arcane Address (Email):</label>
-    <input type="email" name="email" required>
-    <textarea name="message" placeholder="Type your scroll here..." rows="3" required></textarea>
-    <button type="submit" class="submit-btn">SEND RAVEN TO THE WIZARD</button>
-</form>
+                    <label>Seeker Identity (Name):</label>
+                    <input type="text" name="name" required>
+                    <label>Arcane Address (Email):</label>
+                    <input type="email" name="email" required>
+                    <textarea name="message" placeholder="Type your scroll here..." rows="3" required></textarea>
+                    <button type="submit" class="submit-btn">SEND RAVEN TO THE WIZARD</button>
+                </form>
             </div>
         `
     };
-   const albumData = {
-    'TOURNAMENTS': [
-        { src: 'pics/award.png', desc: 'Maasin City Open Tournament 2023' },
-        { src: 'pics/award2.png', desc: 'Ormoc City Protech Tournament' },
-        { src: 'pics/award3.png', desc: 'Hinunangan Tournament 2026' },
-        { src: 'pics/award4.png', desc: 'Hilongos Open Tournament 2025' },
-        { src: 'pics/award5.png', desc: 'Sogod Open Tournament 2024' },
-        { src: 'pics/mixed.jpg', desc: 'Maasin City Open Tournament 2024' },
-        { src: 'pics/cba.jpg', desc: 'Cebu Badminton Academy Open Tournament 2026' }
-    ],
-    'CESAFI': [
-        { src: 'pics/cesafi.png', desc: 'The heat of the CESAFI competition' },
-        { src: 'pics/cesafi2.png', desc: 'CESAFI Competition' }
-    ],
-    'CITU': [
-        { src: 'pics/citu.png', desc: 'CIT-U Badminton Team CESAFI 2024' },
-        { src: 'pics/citu2.png', desc: 'Team spirit at the CIT-U grounds' },
-        { src: 'pics/citu3.png', desc: 'CIT-U Badminton Team CESAFI 2025' }
-    ],
-   'PRISAA': [
-        { src: 'pics/prisaa.jpg', desc: 'PRISAA CLUSTER MEET 2026' }
-    ]
-};
 
-function openAlbum(category) {
-    const display = document.getElementById('album-display');
-    const photos = albumData[category] || [];
-    
-    display.innerHTML = `<h3>${category} ARCHIVE</h3>` + photos.map(p => `
-        <div style="margin-bottom:20px; background:rgba(0,0,0,0.4); padding:10px; border-left:3px solid #d4af37;">
-            <a href="${p.src}" target="_blank">
-                <img src="${p.src}" style="width:100%; max-height:200px; object-fit:contain; cursor:pointer;">
-            </a>
-            <p style="font-size:0.9rem; margin-top:10px; color:#e0d8c3;">${p.desc}</p>
-        </div>
-    `).join('');
-}
+    const albumData = {
+        'TOURNAMENTS': [
+            { src: 'pics/award.png', desc: 'Maasin City Open Tournament 2023' },
+            { src: 'pics/award2.png', desc: 'Ormoc City Protech Tournament' },
+            { src: 'pics/award3.png', desc: 'Hinunangan Tournament 2026' },
+            { src: 'pics/award4.png', desc: 'Hilongos Open Tournament 2025' },
+            { src: 'pics/award5.png', desc: 'Sogod Open Tournament 2024' },
+            { src: 'pics/mixed.jpg', desc: 'Maasin City Open Tournament 2024' },
+            { src: 'pics/cba.jpg', desc: 'Cebu Badminton Academy Open Tournament 2026' }
+        ],
+        'CESAFI': [
+            { src: 'pics/cesafi.png', desc: 'The heat of the CESAFI competition' },
+            { src: 'pics/cesafi2.png', desc: 'CESAFI Competition' }
+        ],
+        'CITU': [
+            { src: 'pics/citu.png', desc: 'CIT-U Badminton Team CESAFI 2024' },
+            { src: 'pics/citu2.png', desc: 'Team spirit at the CIT-U grounds' },
+            { src: 'pics/citu3.png', desc: 'CIT-U Badminton Team CESAFI 2025' }
+        ],
+        'PRISAA': [
+            { src: 'pics/prisaa.jpg', desc: 'PRISAA CLUSTER MEET 2026' }
+        ]
+    };
 
-function openAlbum(category) {
-    const display = document.getElementById('album-display');
-    const photos = albumData[category] || [];
-    
-    display.innerHTML = `<h3>${category}</h3>` + photos.map(p => `
-        <div style="margin-bottom:15px; background:rgba(0,0,0,0.3); padding:10px;">
-            <img src="${p.src}" style="width:100%; max-height:200px; object-fit:contain;">
-            <p style="font-size:0.8rem; font-style:italic;">${p.desc}</p>
-        </div>
-    `).join('');
-}
+    function openAlbum(category) {
+        const display = document.getElementById('album-display');
+        const photos = albumData[category] || [];
+        
+        display.innerHTML = `<h3>${category} ARCHIVE</h3>` + photos.map(p => `
+            <div style="margin-bottom:20px; background:rgba(0,0,0,0.4); padding:10px; border-left:3px solid #d4af37;">
+                <a href="${p.src}" target="_blank">
+                    <img src="${p.src}" style="width:100%; max-height:200px; object-fit:contain; cursor:pointer;">
+                </a>
+                <p style="font-size:0.9rem; margin-top:10px; color:#e0d8c3;">${p.desc}</p>
+            </div>
+        `).join('');
+    }
 
-    // --- NEW FUNCTION TO HANDLE ENTRY ---
     function enterForest() {
-        // 1. Hide Landing Screen
         const landing = document.getElementById('landing-screen');
         landing.classList.add('hide-landing');
-
-        // 2. Show Profile by default
         showSection('profile');
 
-        // 3. Start Music (Browsers require user interaction first)
         const audio = document.getElementById('bg-music');
         audio.play().catch(e => console.log("Autoplay prevented by browser."));
         
-        // 4. Re-enable scrolling on body
         document.body.style.overflow = 'auto';
     }
 
@@ -372,44 +406,41 @@ function openAlbum(category) {
     }
     
     async function sendRaven(event) {
-    event.preventDefault(); // Prevents the page from reloading
-    
-    const form = event.target;
-    const formData = new FormData(form);
-    
-    // Show a "loading" state
-    document.getElementById('contact-content').innerHTML = `
-        <h2 style="color:#d4af37;">DISPATCHING RAVEN...</h2>
-    `;
-
-    try {
-        const response = await fetch("https://formspree.io/f/xbdvrzew", {
-            method: "POST",
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-            // Success state with "Go Back" button
-            document.getElementById('contact-content').innerHTML = `
-                <div style="text-align:center; padding-top:50px;">
-                    <div style="font-size:50px; animation: flyAway 2s forwards;">🐦‍⬛✉️</div>
-                    <h2 style="color:#d4af37;">RAVEN DISPATCHED!</h2>
-                    <p style="color:#e0d8c3; margin-bottom:20px;">The Wizard has received your message.</p>
-                    <button onclick="showSection('contact')" class="submit-btn">GO BACK TO ARCANE COMMUNIQUÉ</button>
-                </div>
-            `;
-        } else {
-            throw new Error("Could not send");
-        }
-    } catch (error) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+        
         document.getElementById('contact-content').innerHTML = `
-            <h2 style="color:red;">THE RAVEN GOT LOST IN A STORM.</h2>
-            <button onclick="location.reload()" class="submit-btn">TRY AGAIN</button>
+            <h2 style="color:#d4af37;">DISPATCHING RAVEN...</h2>
         `;
+
+        try {
+            const response = await fetch("https://formspree.io/f/xbdvrzew", {
+                method: "POST",
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                document.getElementById('contact-content').innerHTML = `
+                    <div style="text-align:center; padding-top:50px;">
+                        <div style="font-size:50px; animation: flyAway 2s forwards;">🐦‍⬛✉️</div>
+                        <h2 style="color:#d4af37;">RAVEN DISPATCHED!</h2>
+                        <p style="color:#e0d8c3; margin-bottom:20px;">The Wizard has received your message.</p>
+                        <button onclick="showSection('contact')" class="submit-btn">GO BACK TO ARCANE COMMUNIQUÉ</button>
+                    </div>
+                `;
+            } else {
+                throw new Error("Could not send");
+            }
+        } catch (error) {
+            document.getElementById('contact-content').innerHTML = `
+                <h2 style="color:red;">THE RAVEN GOT LOST IN A STORM.</h2>
+                <button onclick="location.reload()" class="submit-btn">TRY AGAIN</button>
+            `;
+        }
     }
-}
-    // Generate falling leaves
+
     function createLeaves() {
         for (let i = 0; i < 20; i++) {
             const leaf = document.createElement('div');
@@ -421,48 +452,79 @@ function openAlbum(category) {
         }
     }
     createLeaves();
+
     function toggleMute() {
-    const audio = document.getElementById('bg-music');
-    const btn = document.getElementById('mute-btn');
-    
-    if (audio.muted) {
-        audio.muted = false;
-        btn.innerHTML = '🔊';
-    } else {
-        audio.muted = true;
-        btn.innerHTML = '🔇';
+        const audio = document.getElementById('bg-music');
+        const btn = document.getElementById('mute-btn');
+        
+        if (audio.muted) {
+            audio.muted = false;
+            btn.innerHTML = '🔊';
+        } else {
+            audio.muted = true;
+            btn.innerHTML = '🔇';
+        }
     }
-}
-function greetWizard() { alert("🦉: The Wizard is currently brewing coffee. Try back later!"); }
-let wizardState = 0;
 
-function changeWizard() {
-    const img = document.getElementById('wizard-img');
-    
-    // If it's already swirling, don't spam-click
-    if (img.classList.contains('swirling')) return;
+    function toggleTheme() {
+        const body = document.body;
+        const themeBtn = document.getElementById('theme-btn');
+        const particles = document.querySelectorAll('.leaf, .firefly');
 
-    // Trigger the CSS swirl animation
-    img.classList.add('swirling');
+        body.classList.toggle('night-mode');
+        
+        particles.forEach(el => {
+            el.style.opacity = '0';
+        });
 
-    // Exactly halfway through the animation (0.3s), swap the image source
-    setTimeout(() => {
-    wizardState = (wizardState + 1) % 3; // Cycles through 0, 1, and 2
-    
-    if (wizardState === 0) {
-        img.src = 'pics/mc.png';
-    } else if (wizardState === 1) {
-        img.src = 'fullbody.png';
-    } else {
-        img.src = 'MeWizard.png';
+        setTimeout(() => {
+            if (body.classList.contains('night-mode')) {
+                themeBtn.innerHTML = '☀️';
+                particles.forEach(el => {
+                    el.className = 'firefly';
+                    el.style.setProperty('--rand-x', (Math.random() - 0.5) * 5);
+                    el.style.setProperty('--rand-y', (Math.random() - 0.5) * 5);
+                    el.style.opacity = '0.8';
+                });
+            } else {
+                themeBtn.innerHTML = '🌙';
+                particles.forEach(el => {
+                    el.className = 'leaf';
+                    el.style.opacity = '0.6';
+                });
+            }
+        }, 500);
     }
-}, 300);
 
-    // Remove the class after the animation ends (0.6s total) so it can be clicked again
-    setTimeout(() => {
-        img.classList.remove('swirling');
-    }, 600);
-}
+    function greetWizard() { 
+        alert("🦉: The Wizard is currently brewing coffee. Try back later!"); 
+    }
+
+    let wizardState = 0;
+
+    function changeWizard() {
+        const img = document.getElementById('wizard-img');
+        
+        if (img.classList.contains('swirling')) return;
+
+        img.classList.add('swirling');
+
+        setTimeout(() => {
+            wizardState = (wizardState + 1) % 3; 
+            
+            if (wizardState === 0) {
+                img.src = 'pics/mc.png';
+            } else if (wizardState === 1) {
+                img.src = 'pics/fullbody.png';
+            } else {
+                img.src = 'pics/MeWizard.png';
+            }
+        }, 300);
+
+        setTimeout(() => {
+            img.classList.remove('swirling');
+        }, 600);
+    }
 </script>
 </body>
 </html>
